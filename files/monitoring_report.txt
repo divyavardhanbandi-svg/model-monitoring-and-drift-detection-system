@@ -1,0 +1,38 @@
+MODEL MONITORING & DRIFT DETECTION REPORT
+==================================================
+
+--- 1. DATA DRIFT SUMMARY (PSI + KS Test) ---
+      feature    psi        psi_status  ks_statistic  ks_p_value  ks_drift_detected  reference_mean  current_mean  mean_shift_pct
+          age 0.0024            STABLE        0.0257    0.297865              False           40.11         39.74           -0.90
+       income 0.5900 SIGNIFICANT_DRIFT        0.3105    0.000000               True        59862.97      47358.85          -20.89
+ credit_score 0.6700 SIGNIFICANT_DRIFT        0.3461    0.000000               True          680.53        633.44           -6.92
+tenure_months 0.0048            STABLE        0.0206    0.573463              False           24.96         23.93           -4.13
+ num_products 0.0048            STABLE        0.0187    0.694002              False            1.97          2.04            3.11
+
+[ALERT] Drift detected in features: income, credit_score
+
+--- 2. MODEL PERFORMANCE: BASELINE (Reference Data) ---
+  dataset: reference
+  accuracy: 0.6634
+  precision: 0.6829
+  recall: 0.5983
+  f1_score: 0.6378
+  roc_auc: 0.748
+
+--- 3. MODEL PERFORMANCE: CURRENT (Production Data) ---
+  dataset: current
+  accuracy: 0.549
+  precision: 0.5643
+  recall: 0.7431
+  f1_score: 0.6415
+  roc_auc: 0.545
+
+--- 4. PERFORMANCE DEGRADATION ALERTS ---
+  accuracy  : baseline=0.6634  current=0.5490  drop=17.24%  [DEGRADED]
+  precision : baseline=0.6829  current=0.5643  drop=17.37%  [DEGRADED]
+  recall    : baseline=0.5983  current=0.7431  drop=-24.2%  [OK]
+  f1_score  : baseline=0.6378  current=0.6415  drop=-0.58%  [OK]
+  roc_auc   : baseline=0.7480  current=0.5450  drop=27.14%  [DEGRADED]
+
+--- 5. OVERALL SYSTEM VERDICT ---
+  STATUS: ACTION NEEDED -> Investigate drifted features and/or retrain the model.
